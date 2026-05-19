@@ -1,0 +1,48 @@
+
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;500;600;700&display=swap');
+
+/* @tailwind base;
+@tailwind components;
+@tailwind utilities; */
+
+:root {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: #1F2937;
+  background: #F7F7F7;
+  line-height: 1.5;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  
+  --ink-strong: #1F2937;
+  --ink: #1F2937;
+  --ink-soft: #6B7280;
+  --line: #E5E7EB;
+  --line-strong: #D1D5DB;
+  --panel: #FFFFFF;
+  
+  --nav-bg: #FFFFFF;
+  --nav-active: #E30613;
+  --nav-hover: #FDEBEC;
+  
+  --accent: #E30613;
+  --accent-strong: #B30510;
+  --accent-soft: #FDEBEC;
+  
+  --submit-btn: #E30613;
+  --submit-btn-hover: #B30510;
+  
+  --success: #3EB37A;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+  --shadow-soft: 0 8px 24px rgba(31, 41, 55, 0.08);
+  --shadow-sm: 0 1px 3px rgba(31, 41, 55, 0.08);
+  --shadow: 0 4px 12px rgba(31, 41, 55, 0.08);
+}
+
+* { box-sizing: border-box; }
+html, body, #root { min-height: 100vh; }
+body { margin: 0; background-color: #F7F7F7; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4, h5, h6 { font-weight: 600; margin: 0; color: #1F2937; }

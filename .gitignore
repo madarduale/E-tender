@@ -1,0 +1,33 @@
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# local env variables
+.env
+
+# Django
+backend/db.sqlite3
+backend/media/
+backend/static/
+
+# Frontend
+frontend/node_modules/
+node_modules/
+frontend/dist/
+dist/
+build/
+.eslintcache
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / Editor
+.vscode/
+.idea/
+.DS_Store
+
+# Custom Project Files
+_design.txt
+_pdf_pages/

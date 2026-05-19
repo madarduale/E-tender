@@ -1,0 +1,67 @@
+does my exist e-tender system contain all of these features or some are missing. add all necessery or sufficeint features and update frontend design, it looks ugly and not user satistied. 
+"## Core design
+A practical design usually includes buyer and supplier portals, tender creation and publishing, document upload/download, clarification messaging, bid submission, evaluation/scoring, award approval, and audit logs. 
+
+## Key modules
+- User and role management for admins, buyers, evaluators, and suppliers. 
+- Tender lifecycle management, from notice to award and contract management. 
+- Secure document repository with version control and controlled access.
+- Bid submission with deadline enforcement and completeness checks. 
+- Evaluation engine for weighted scoring, compliance checks, and comparison. 
+- Notification and messaging for clarifications, status updates, and reminders. 
+## Technical design
+Use a web-based architecture with authentication, encryption, audit trails, and separation of public, bidder, and evaluator access. A multi-tenant model is useful if multiple organizations will use the same platform, with each organization isolated in its own workspace. 
+
+## Data model
+Typical entities include users, organizations, tenders, lots, documents, questions, bids, evaluation criteria, scores, awards, and logs. The system should keep every action traceable so the procurement process remains transparent and defensible. 
+
+## Nonfunctional needs
+Security, restrict to open and  until close or deadline, fairness, availability, and compliance are critical because tenders involve sensitive commercial data and strict deadlines. The system should also be easy to use, support attachments, prevent incomplete submissions, and preserve an auditable history
+
+## Current implementation status
+
+Implemented:
+- Admin, supplier, procurement, and committee role separation.
+- Buyer and supplier portals.
+- Tender creation, publishing, approvals, and award flow.
+- Document upload/download with tender and bid attachments.
+- Clarification messaging and admin replies.
+- Bid submission with opening/closing enforcement.
+- Evaluation scoring, awards, milestones, notifications, and audit logs.
+- Tender lots for subdividing procurement work.
+- Responsive admin dashboard with tender editing and paginated audit logs.
+
+Partial:
+- Organization-based workspace support exists, but full multi-tenant isolation across every query is not enforced yet.
+- Document versioning exists at the tender history level, but not as a full document revision system.
+- Reminder notifications exist, but scheduled delivery and retry orchestration are still lightweight.
+
+Missing or broader-scope work:
+- Strict tenant scoping across every API and dashboard query.
+- Full document repository version control with upload history and restoration.
+- Lot-aware bidding and evaluation per lot if the procurement process requires it.
+"
+
+
+## Country-Based User Restrictions
+Users are restricted to viewing data from their assigned country only. Somalia users cannot access other countries' data unless they are a super admin or the tender is international (not country-based). Super admins have international access across all countries.
+
+## Admin Role Assignments
+- System admins can be assigned multiple countries by super admins or higher.
+- System admins can only create other system admins (inheriting their country scope).
+- Super admins create system admins by selecting their assigned country(s).
+
+## User Creation Process
+System admins create procurement officers and committee members by entering their email (required) and optional name. The system auto-generates a username and password, then emails them to the provided address.
+
+When creating a tender, if an assigned committee member does not exist, the system generates and emails their username/password similarly.
+
+## New Roles and Authorizations
+Added procurement officer and committee member roles with dedicated sites/pages and dashboards:
+
+| Role                | Key Pages/Dashboards                  | Authorizations |
+|---------------------|---------------------------------------|----------------|
+| Procurement Officer | Tender creation, local vendor lists, country-specific bids dashboard | View/edit tenders in assigned country; invite local vendors; track bids. |
+| Committee Member    | Tender evaluation, scoring sheets, country reports dashboard | Review tenders in assigned country; score bids; view evaluation summaries. No creation rights. |
+
+Super admins manage all roles internationally; system admins handle country-specific users.
